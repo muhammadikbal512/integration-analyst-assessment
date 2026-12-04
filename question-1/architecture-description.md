@@ -78,13 +78,11 @@ Dengan adanya Jenkins, proses update aplikasi tidak harus dilakukan sepenuhnya s
 
 ## 3. Overall Architecture Explanation
 
-Jika dilihat secara keseluruhan, komponen-komponen pada diagram tersebut memiliki peran masing-masing dalam mendukung operasional aplikasi fintech.
-
 Spring Boot digunakan untuk mengembangkan backend service, kemudian SOA membantu mengatur komunikasi antar-service agar setiap fungsi aplikasi dapat berjalan secara terpisah tetapi tetap saling terhubung.
 
-Untuk kebutuhan transaksi keuangan, aplikasi dapat terintegrasi dengan Core Banking System. Sementara itu, OpenAPI 3.1 digunakan sebagai dokumentasi yang menjadi acuan dalam proses komunikasi antar-sistem.
+Untuk kebutuhan transaksi keuangan, aplikasi dapat terintegrasi dengan Core Banking System. Sementara itu, OpenAPI 3.1 digunakan sebagai dokumentasi REST API. biasa nya terdapat dokumentasi berupa Endpoint & Method nya, Struktur Data (Request & Response) dan Format Error
 
-Dari sisi operasional, Kibana membantu tim IT dalam melakukan monitoring dan pengecekan log apabila terjadi kendala. Jenkins juga mendukung proses build, testing, dan deployment aplikasi.
+Dan dari Kibana membantu tim IT dalam melakukan monitoring dan pengecekan log apabila terjadi kendala. Jenkins juga mendukung proses build, testing, dan deployment aplikasi.
 
 Dengan kombinasi komponen tersebut, proses pengembangan, integrasi, dan pemeliharaan aplikasi fintech dapat dilakukan dengan lebih terstruktur.
 
