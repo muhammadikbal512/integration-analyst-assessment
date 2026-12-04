@@ -1,0 +1,204 @@
+
+openapi: 3.1.0
+
+info:
+  title: Loan Application API
+  description: >
+    API for submitting and managing online loan applications
+    in the XYZ Fintech mobile application.
+  version: 1.0.0
+
+servers:
+  - url: https://api.xyzfintech.com
+    description: Production Server
+  - url: https://stg-api.xyzfintech.com
+    description: Staging Server
+
+tags:
+  - name: Loan Application
+    description: Loan application management
+
+paths:
+  /api/v1/loan-applications:
+    post:
+      tags:
+        - Loan Application
+      summary: Submit a new loan application
+      description: >
+        Submit a loan application from the mobile application.
+        The system validates the request and creates a loan
+        application for further review.
+      operationId: createLoanApplication
+
+      security:
+        - BearerAuth: []
+
+      parameters:
+        - name: X-Request-ID
+          in: header
+          required: true
+          schema:
+            type: string
+          description: Unique request identifier for tracing
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoanApplicationRequest'
+            example:
+              userId: USR001
+              loanProduct: PERSONAL_LOAN
+              loanAmount: 5000000
+              tenor: 6
+              bankAccount:
+                bankCode: BCA
+                accountNumber: "1234567890"
+                accountName: Muhammad Iqbal
+
+      responses:
+        '201':
+          description: Loan application submitted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoanApplicationResponse'
+              example:
+                success: true
+                message: Loan application submitted successfully
+                data:
+                  applicationId: LN202612030001
+                  userId: USR001
+                  loanAmount: 5000000
+                  tenor: 6
+                  status: SUBMITTED
+                  submittedAt: "2026-12-03T14:00:00+07:00"
+
+        '400':
+          description: Invalid request data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                message: Invalid request data
+                errorCode: INVALID_PARAMETER
+
+        '401':
+          description: Unauthorized - Invalid or missing token
+
+        '403':
+          description: Forbidden - Access denied
+
+        '500':
+          description: Internal server error
+
+        '503':
+          description: Service temporarily unavailable
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    LoanApplicationRequest:
+      type: object
+      required:
+        - userId
+        - loanProduct
+        - loanAmount
+        - tenor
+        - bankAccount
+      properties:
+        userId:
+          type: string
+          example: USR001
+
+        loanProduct:
+          type: string
+          enum:
+            - PERSONAL_LOAN
+          example: PERSONAL_LOAN
+
+        loanAmount:
+          type: number
+          minimum: 1
+          example: 5000000
+
+        tenor:
+          type: integer
+          minimum: 1
+          example: 6
+
+        bankAccount:
+          type: object
+          required:
+            - bankCode
+            - accountNumber
+            - accountName
+          properties:
+            bankCode:
+              type: string
+              example: BCA
+            accountNumber:
+              type: string
+              example: "1234567890"
+            accountName:
+              type: string
+              example: Muhammad Iqbal
+
+    LoanApplicationResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Loan application submitted successfully
+        data:
+          type: object
+          properties:
+            applicationId:
+              type: string
+              example: LN202612030001
+            userId:
+              type: string
+              example: USR001
+            loanAmount:
+              type: number
+              example: 5000000
+            tenor:
+              type: integer
+              example: 6
+            status:
+              type: string
+              enum:
+                - SUBMITTED
+                - UNDER_REVIEW
+                - APPROVED
+                - REJECTED
+                - DISBURSED
+              example: SUBMITTED
+            submittedAt:
+              type: string
+              format: date-time
+              example: "2026-12-03T14:00:00+07:00"
+
+    ErrorResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        message:
+          type: string
+          example: Invalid request data
+        errorCode:
+          type: string
+          example: INVALID_PARAMETER
