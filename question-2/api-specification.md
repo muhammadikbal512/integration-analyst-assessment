@@ -88,6 +88,7 @@ HTTP Status Code
 
 -- Integration Flow
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 500}}}%%
 %% Integration Flow
 flowchart TD
     S1("<b>1. Mobile Application</b><br/>User mengisi dan mengirim formulir pengajuan pinjaman"):::blueCard
