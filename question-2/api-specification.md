@@ -87,6 +87,8 @@ HTTP Status Code
 
 
 -- Integration Flow
+```mermaid
+%% Integration Flow
 flowchart TD
     S1("<b>1. Mobile Application</b><br/>User mengisi dan mengirim formulir pengajuan pinjaman"):::blueCard
     S2("<b>2. API / Backend Service</b><br/>Menerima request dan melakukan validasi data"):::blueCard
@@ -98,6 +100,7 @@ flowchart TD
 
     classDef blueCard fill:#e8f0fe,stroke:#c5d9f7,stroke-width:5px,color:#1f2328
     classDef greenCard fill:#e6f4ea,stroke:#bfe2ca,stroke-width:1px,color:#1f2328
+```
 
 -- Business Process
 1. User melakukan login ke aplikasi mobile.
